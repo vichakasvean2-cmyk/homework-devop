@@ -1,0 +1,17 @@
+services:
+  app:
+    build: .
+    container_name: watch-store
+    ports:
+      - "${PORT:-3000}:3000"
+    env_file: .env
+    environment:
+      PORT: 3000
+      DB_PATH: /data/watch.db
+      UPLOAD_DIR: /data/uploads
+    volumes:
+      - watch_data:/data
+    restart: unless-stopped
+
+volumes:
+  watch_data:
